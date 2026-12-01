@@ -218,6 +218,9 @@ function arrPartitionTuplesByKey() {
 	local -A arrPartitionTuplesByKey_keys=()
 	local arrPartitionTuplesByKey_key
 	for arrPartitionTuplesByKey_key in "$@"; do
+		if [[ -z $arrPartitionTuplesByKey_key ]]; then
+			traceAndDie "got an empty tuple key which is illegal"
+		fi
 		arrPartitionTuplesByKey_keys["$arrPartitionTuplesByKey_key"]=0
 	done
 
