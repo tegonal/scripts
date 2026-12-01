@@ -21,10 +21,14 @@
 }
 
 local -a releaseFiles_sameAsFilesTemplateWithSomeExceptions=()
-local -ra releaseFiles_hideFromUser=(
-	findForSigning
-	"${release_hideFromUser[@]}"
-)
+local -a releaseFiles_hideFromUser=(findForSigning)
+for file in "${release_hideFromUser[@]}"; do
+	# releaseFilesTemplateParams already excludes releaseHook because it defines an own hook, hence we exclude it
+	# here otherwise the arrDropTuplesByKey would fail
+	if [[ "$file" != "releaseHook" ]]; then
+		releaseFiles_hideFromUser+=("$file")
+	fi
+done
 arrDropTuplesByKey releaseFilesTemplateParams 3 releaseFiles_sameAsFilesTemplateWithSomeExceptions \
 	"${releaseFiles_hideFromUser[@]}"
 local -ra releaseFiles_sameAsFilesTemplateWithSomeExceptions

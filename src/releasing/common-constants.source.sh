@@ -76,5 +76,5 @@ local -r repoUrlParamPattern="$repoUrlParamPatternLong"
 local -r repoUrlParamDocu='The url to the repo (e.g. https://github.com/tegonal/scripts)'
 
 local -ra release_hideFromUser=(
-	beforePrFn prepareNextDevCycleFn afterVersionUpdateHook projectsRootDir additionalPattern
+	releaseHook beforePrFn prepareNextDevCycleFn afterVersionUpdateHook projectsRootDir additionalPattern
 )
