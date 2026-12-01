@@ -5,7 +5,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/utility/update-bash-docu.sh"
+sourceOnce "$dir_of_tegonal_scripts/utility/update-bash-docu.sh"
 
 find . -name "*.sh" \
 	-not -name "*.doc.sh" \

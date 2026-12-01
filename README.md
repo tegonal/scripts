@@ -351,7 +351,7 @@ scriptsDir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>
 # Assumes tegonal's scripts were fetched with gt - adjust location accordingly
 dir_of_tegonal_scripts="$scriptsDir/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
-source "$dir_of_tegonal_scripts/qa/check-help-callable.sh"
+sourceOnce "$dir_of_tegonal_scripts/qa/check-help-callable.sh"
 
 # shellcheck disable=SC2034   # is passed by name to checkHelpCallable
 declare -a scripts=(
@@ -383,7 +383,7 @@ scriptsDir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>
 # Assumes tegonal's scripts were fetched with gt - adjust location accordingly
 dir_of_tegonal_scripts="$scriptsDir/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
-source "$dir_of_tegonal_scripts/qa//check-params-and-definition-in-sync.sh"
+sourceOnce "$dir_of_tegonal_scripts/qa//check-params-and-definition-in-sync.sh"
 
 # shellcheck disable=SC2034   # is passed by name to runShellcheck
 declare -a dirs=(
@@ -546,7 +546,7 @@ scriptsDir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>
 # Assumes tegonal's scripts were fetched with gt - adjust location accordingly
 dir_of_tegonal_scripts="$scriptsDir/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
-source "$dir_of_tegonal_scripts/qa/run-shellcheck.sh"
+sourceOnce "$dir_of_tegonal_scripts/qa/run-shellcheck.sh"
 
 # shellcheck disable=SC2034   # is passed by name to runShellcheck
 declare -a dirs=(
@@ -579,7 +579,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/qa/run-shellspec-if-installed.sh"
+sourceOnce "$dir_of_tegonal_scripts/qa/run-shellspec-if-installed.sh"
 
 runShellspecIfInstalled
 
@@ -605,7 +605,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/qa/run-shfmt.sh"
+sourceOnce "$dir_of_tegonal_scripts/qa/run-shfmt.sh"
 
 # shellcheck disable=SC2034   # is passed by name to runShfmt
 declare -a dirs=(
@@ -2239,7 +2239,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/utility/recursive-declare-p.sh"
+sourceOnce "$dir_of_tegonal_scripts/utility/recursive-declare-p.sh"
 
 declare -i tmp=1
 declare -n ref1=tmp
@@ -2279,7 +2279,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/utility/replace-snippet.sh"
+sourceOnce "$dir_of_tegonal_scripts/utility/replace-snippet.sh"
 
 declare file
 file=$(mktemp)
@@ -2323,7 +2323,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/utility/secret-utils.sh"
+sourceOnce "$dir_of_tegonal_scripts/utility/secret-utils.sh"
 
 # stores the entered password into the variable `secret`
 promptForSecret "enter your password: " secret
@@ -2362,7 +2362,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/utility/source-once.sh"
+sourceOnce "$dir_of_tegonal_scripts/utility/source-once.sh"
 
 sourceOnce "foo.sh"           # creates a variable named sourceOnceGuard_foo__sh which acts as guard and sources foo.sh
 sourceOnce "foo.sh"           # will source nothing as sourceOnceGuard_foo__sh is already defined
@@ -2402,7 +2402,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/utility/string-utils.sh"
+sourceOnce "$dir_of_tegonal_scripts/utility/string-utils.sh"
 
 # will output v4\.2\.0
 escapeRegex "v4.2.0"
@@ -2433,7 +2433,7 @@ shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors abov
 dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 
-source "$dir_of_tegonal_scripts/utility/update-bash-docu.sh"
+sourceOnce "$dir_of_tegonal_scripts/utility/update-bash-docu.sh"
 
 find . -name "*.sh" \
 	-not -name "*.doc.sh" \

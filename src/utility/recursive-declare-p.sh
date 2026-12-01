@@ -24,7 +24,7 @@
 #    dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
 #    source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
 #
-#    source "$dir_of_tegonal_scripts/utility/recursive-declare-p.sh"
+#    sourceOnce "$dir_of_tegonal_scripts/utility/recursive-declare-p.sh"
 #
 #    declare -i tmp=1
 #    declare -n ref1=tmp

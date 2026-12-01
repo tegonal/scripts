@@ -5,7 +5,7 @@ scriptsDir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>
 # Assumes tegonal's scripts were fetched with gt - adjust location accordingly
 dir_of_tegonal_scripts="$scriptsDir/../lib/tegonal-scripts/src"
 source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
-source "$dir_of_tegonal_scripts/qa/check-help-callable.sh"
+sourceOnce "$dir_of_tegonal_scripts/qa/check-help-callable.sh"
 
 # shellcheck disable=SC2034   # is passed by name to checkHelpCallable
 declare -a scripts=(
