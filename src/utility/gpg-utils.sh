@@ -235,7 +235,11 @@ function getRevocationData() {
 	sigs=$(gpg --homedir "$gpgDir" --list-sigs \
 		--list-options show-sig-expire,show-unusable-subkeys,show-unusable-uids \
 		--with-colons "$keyId") || returnDying "could not list signatures for key %s" "$keyId" || return $?
-	revData=$(perl -0777 -ne 'while (/(sub|pub):r:.*?:'"$keyId"':[\S\s]+?(rev:.*)/g) { print "$2\n"; }' <<<"$sigs")
+	revData=$(KEY_ID="$keyId" perl -0777 -ne '
+        while (/(sub|pub):r:.*?:$ENV{KEY_ID}:[\S\s]+?(rev:.*)/g) {
+            print "$2\n";
+        }
+    ' <<<"$sigs")
 	[[ -n $revData ]] || returnDying "was not able to extract the revocation data from the signatures (maybe it was not revoked?):\n%s" "$sigs" || return $?
 	echo "$revData"
 }

@@ -70,9 +70,10 @@ function toggleSections() {
 		local file=$1
 		local comment=$2
 		local uncomment=$3
-		perl -0777 -i \
-			-pe "s/(<!-- for $comment -->\n)\n([\S\s]*?)(\n<!-- for $comment end -->\n)/\${1}<!--\n\${2}-->\${3}/g;" \
-			-pe "s/(<!-- for $uncomment -->\n)<!--\n([\S\s]*?)-->(\n<!-- for $uncomment end -->)/\${1}\n\${2}\${3}/g" \
+
+		COMMENT="$comment" UNCOMMENT="$uncomment" perl -0777 -i \
+			-pe 's/(<!-- for $ENV{COMMENT} -->\n)\n([\S\s]*?)(\n<!-- for $ENV{COMMENT} end -->\n)/${1}<!--\n${2}-->${3}/g;' \
+			-pe 's/(<!-- for $ENV{UNCOMMENT} -->\n)<!--\n([\S\s]*?)-->(\n<!-- for $ENV{UNCOMMENT} end -->)/${1}\n${2}${3}/g;' \
 			"$file"
 	}
 

@@ -89,13 +89,13 @@ function updateVersionScripts() {
 	local script
 	find "$directory" -name "*.sh" -print0 |
 		while read -r -d $'\0' script; do
-			perl -0777 -i \
-				-pe "s/Version:.+(\n[\S\s]+?###)/Version: $version\${1}/g;" \
+			VERSION="$version" perl -0777 -i \
+				-pe 's/Version:.+(\n[\S\s]+?###)/Version: $ENV{VERSION}${1}/g;' \
 				"$script" || returnDying "was not able to update the version in the header of bash files" || return $?
 
 			if [[ -n $additionalPattern ]]; then
-				perl -0777 -i \
-					-pe "s/$additionalPattern/\${1}$version\${2}/g;" \
+				VERSION="$version" ADDITIONAL_PATTERN="$additionalPattern" perl -0777 -i \
+					-pe 's/$ENV{ADDITIONAL_PATTERN}/${1}$ENV{VERSION}${2}/g;' \
 					"$script" || returnDying "error during the additional replacement, see above" || return $?
 			fi
 		done
