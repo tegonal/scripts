@@ -89,7 +89,7 @@ function main() {
 	fi
 	mv "$shellcheckInTmp" "$shellcheckInHomeLocalLib"
 	if [[ -f "$shellcheckBin" ]]; then
-		rm "$shellcheckBin".
+		rm "$shellcheckBin"
 	fi
 	ln -s "$shellcheckInHomeLocalLib/shellcheck" "$shellcheckBin"
 
