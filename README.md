@@ -129,6 +129,7 @@ The scripts are ordered by topic:
     - [Update Version in README](#update-version-in-readme)
     - [Update Version in bash scripts](#update-version-in-bash-scripts)
     - [Update Version in issue templates](#update-version-in-issue-templates)
+    - [Update ref in repo urls](#update-ref-in-repo-urls)
     - [Toggle main/release sections](#toggle-mainrelease-sections)
     - [Hide/Show sneak-peek banner](#hideshow-sneak-peek-banner)
 
@@ -1351,6 +1352,40 @@ updateVersionIssueTemplate -v 0.2.0
 ```
 
 </releasing-update-version-issue-templates>
+
+## Update ref in repo urls
+
+Use update-ref-in-repo-urls.sh to update all urls in a file which point to a specific ref in a repo to another ref. For
+instance, you can use it to update all urls pointing to `main` to point to `v1.5.0` instead.
+
+<releasing-update-ref-in-repo-urls>
+<!-- auto-generated, do not modify here but in src/releasing/update-ref-in-repo-urls.sh.doc -->
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors above" && exit 1; }
+# Assumes tegonal's scripts were fetched with gt - adjust location accordingly
+dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/../lib/tegonal-scripts/src"
+source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
+
+# replaces all urls matching https://github.com/tegonal/scripts/(blob|tree)/main/...
+# with https://github.com/tegonal/scripts/$1/v1.5.0/... in README.md
+"$dir_of_tegonal_scripts/releasing/update-ref-in-repo-urls.sh" \
+	--repo-url 'https://github.com/tegonal/scripts/' \
+	--from-ref main --to-ref v1.5.0
+
+# if you use it in combination with other files, then you might want to source it instead
+sourceOnce "$dir_of_tegonal_scripts/releasing/update-ref-in-repo-urls.sh"
+
+# replaces all urls matching https://gitlab.com/foo/bar/-/(blob|tree)/v1.5.0/...
+# with https://gitlab.com/foo/bar/-/$1/develop/... in README.md
+updateRefInRepoUrls \
+	--repo-url 'https://gitlab.com/foo/bar/' \
+	--from-ref v1.5.0 --to-ref develop
+```
+
+</releasing-update-ref-in-repo-urls>
 
 ## Toggle main/release sections
 
