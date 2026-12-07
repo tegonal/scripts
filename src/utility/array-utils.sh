@@ -297,10 +297,10 @@ function arrTakeEveryX() {
 	local -ri modulo=$moduloTmp
 	local -ri offset=$offsetTmp
 	if ((modulo <= 0)); then
-		traceAndDie "modulo must be greater than 0, was %" "$modulo"
+		traceAndDie "modulo must be greater than 0, was %s" "$modulo"
 	fi
 	if ((offset < 0)); then
-		traceAndDie "offset must be greater than or equal to 0, was %" "$offset"
+		traceAndDie "offset must be greater than or equal to 0, was %s" "$offset"
 	fi
 
 	# arrFilter will check that arrTakeEveryX_arrIn and arrTakeEveryX_arrOut are arrays and arrOut non empty
