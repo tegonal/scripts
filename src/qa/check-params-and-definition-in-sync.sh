@@ -91,26 +91,27 @@ function checkParamsAndDefinitionInSync() {
 			logError "definition file %s does not exist" "$definitionFile"
 			continue
 		fi
-		local params paramDefinitions
+		local definitionFileContent params paramDefinitions
+		definitionFileContent=$(cat "$definitionFile")
 		params=$(grep -E "^(# )?local" -- "$paramsFile") || die "could not extract params from params file %s" "$paramsFile"
 		paramDefinitions=$(
 			awk '
         	/^local -ra .*Params=\(/ { in_array=1; next }
         	/^\)/ { in_array=0 }
         	in_array && $1 !~ /^"/ && NF { print $1":"$2 }
-        	' "$definitionFile"
+        	' <<<"$definitionFileContent"
 		) || die "could not extract parameter names and patterns from parameter definition file %s" "$definitionFile"
 
 		local param
 		for param in $params; do
 			[[ $param == "local" || $param == "#" ]] && continue
 
-			if ! grep -e "$param" <<<"$paramDefinitions" >/dev/null; then
+			if ! grep -q -e "$param" <<<"$paramDefinitions"; then
 				((++foundErrors))
 				logError "could not find param \033[0;36m%s\033[0m in definition file %s" "$param" "$definitionFile"
 			fi
 			local paramPatternLong="${param}ParamPatternLong"
-			if ! grep -P "local -r $paramPatternLong" <<<"$constants\n$paramDefinitions" >/dev/null; then
+			if ! grep -F -q "local -r $paramPatternLong=" <<<"$constants"$'\n'"$definitionFileContent"; then
 				((++foundErrors))
 				if [[ -z "$constants" ]]; then
 					logError "could not find paramPatternLong definition \033[0;36mlocal -r %s\033[0m in definition file %s" "$paramPatternLong" "$definitionFile"
@@ -125,7 +126,7 @@ function checkParamsAndDefinitionInSync() {
 			IFS=: read -r param patternVar <<<"$paramDefinition"
 			[[ $param == "#" ]] && continue
 
-			if ! grep -e "$param" <<<"$params" >/dev/null; then
+			if ! grep -q -e "$param" <<<"$params"; then
 				((++foundErrors))
 				logError "could not find local argument \033[0;36m%s\033[0m (also not commented out) in source file %s" "$param" "$paramsFile"
 			fi
