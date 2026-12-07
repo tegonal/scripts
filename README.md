@@ -1556,7 +1556,6 @@ declare -a withoutBobAndCarol
 # element of the tuple where each tuple has 3 elements (defined by the second argument).
 arrDropTuplesByKey attendees 3 bob carol
 declare -p withoutBobAndCarol
-
 ```
 
 </utility-array-utils>
