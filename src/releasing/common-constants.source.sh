@@ -20,7 +20,7 @@ local -r versionParamPatternLong='-v'
 local -r versionParamPattern="$versionParamPatternLong"
 local -r versionParamDocu='The version to release in the format vX.Y.Z(-RC...)'
 
-local -r keyParamPatternLong='key'
+local -r keyParamPatternLong='--key'
 local -r keyParamPattern="-k|$keyParamPatternLong"
 local -r keyParamDocu='The GPG private key which shall be used to sign the files'
 
