@@ -143,7 +143,7 @@ function remoteTagsSorted() {
 		shift 1 || traceAndDie "could not shift by 1"
 	fi
 	git ls-remote --refs --tags "$remote" |
-		cut --delimiter='/' --fields=3 |
+		cut --delimiter='/' --fields=3- | # cut off the refs/tags/ part, allow tags such as release/v3
 		sort --version-sort "$@"
 }
 
