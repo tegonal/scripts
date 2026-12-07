@@ -68,6 +68,7 @@ function runShfmt() {
 		fi
 	done
 
+	local shfmtVersion
 	shfmtVersion="$(shfmt -version)"
 	logInfo "Running shfmt $shfmtVersion ..."
 

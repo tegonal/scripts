@@ -125,7 +125,7 @@ function elapsedSecondsBasedOnTimestampInMs() {
 		die "looks like the given start timestamp was not in milliseconds, should have length 13 but was %s -- consider using timestampInMs -- following the given startTimestampInMs: %s" " ${#startTimestampInMs}" "$startTimestampInMs"
 	fi
 
-	local endTimestampInMs
+	local endTimestampInMs elapsedInMs
 	endTimestampInMs="$(timestampInMs)"
 	elapsedInMs="$((endTimestampInMs - startTimestampInMs))"
 	formatMsToSeconds "$elapsedInMs"
