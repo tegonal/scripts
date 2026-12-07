@@ -55,7 +55,7 @@ function updateBashDocumentation() {
 	parseFnArgs params "$@" || return $?
 
 	local snippet pathWithoutExtension
-	pathWithoutExtension=${script::-3} || die "could not determine path without extension for script %s and %id" "$script" "$id"
+	pathWithoutExtension=${script::-3} || die "could not determine path without extension for script %s and %s" "$script" "$id"
 	snippet=$(cat "${pathWithoutExtension}.doc.sh") || die "could not cat %s" "${pathWithoutExtension}.doc.sh"
 
 	local bashDocumentation markdownSnippet

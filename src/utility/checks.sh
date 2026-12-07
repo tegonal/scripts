@@ -171,7 +171,7 @@ function checkArgIsArrayWithTuples() {
 	exitIfArgIsNotInt "$tupleNumTmp" 2
 	local -ri tupleNum="$tupleNumTmp"
 	if ((tupleNum <= 0)); then
-		traceAndDie "tupleNum must be greater than 0, was %" "$tupleNum"
+		traceAndDie "tupleNum must be greater than 0, was %s" "$tupleNum"
 	fi
 
 	# shellcheck disable=SC2329	# called by name
