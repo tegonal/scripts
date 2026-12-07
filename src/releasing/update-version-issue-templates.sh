@@ -91,7 +91,7 @@ function updateVersionIssueTemplates() {
 	find "$directory" '(' -name "*.yml" -o -name "*.yaml" ')' -print0 |
 		while read -r -d $'\0' yaml; do
 			perl -0777 -i \
-				-pe "s/(label:\s*Affected Version[\S\s]+placeholder:\s*)\"[^\"]+\"/\${1}\"$version\"/g;" \
+				-pe "s/(label:\s*Affected Version[\S\s]+?placeholder:\s*)\"[^\"]+\"/\${1}\"$version\"/g;" \
 				"$yaml" || returnDying "was not able to update the version in the issue templates" || return $?
 
 			if [[ -n $additionalPattern ]]; then
