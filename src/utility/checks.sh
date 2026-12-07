@@ -346,7 +346,7 @@ function exitIfVarsNotAlreadySetBySource() {
 
 function exitIfVariablesNotDeclared() {
 	for variableName in "$@"; do
-		if ! declare -p "$variableName" 2>/dev/null | grep -q 'declare --'; then
+		if ! grep -q 'declare --' < <(declare -p "$variableName" 2>/dev/null); then
 			logError "you need to \`declare\` (\`local\`) the variable \033[0;36m%s\033[0m otherwise we write to the global scope (you can also \`declare\` it in the global scope)" "$variableName"
 			printStackTrace
 			exit 1

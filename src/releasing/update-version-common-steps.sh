@@ -79,7 +79,7 @@ function updateVersionCommonSteps() {
 
 	local -r projectsScriptsDir="$projectsRootDir/scripts"
 
-	if [[ $forRelease = true ]]; then
+	if [[ $forRelease == true ]]; then
 		sneakPeekBanner -c hide || return $?
 		toggleSections -c release || return $?
 	else
@@ -100,7 +100,7 @@ function updateVersionCommonSteps() {
 				-d "$script" || return $?
 		done
 
-	if [[ $forRelease = true ]]; then
+	if [[ $forRelease == true ]]; then
 		updateVersionReadme \
 			"$versionParamPatternLong" "$version" \
 			"$additionalPatternParamPatternLong" "$additionalPattern" || return $?

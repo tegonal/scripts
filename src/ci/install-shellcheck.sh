@@ -9,7 +9,7 @@
 #                                         Version: v5.4.0-SNAPSHOT
 #######  Description  #############
 #
-#  installs shellcheck v0.11.0 into $HOME/.local/lib and sets up a symlink in $HOME/.local/bin
+#  installs shellcheck v0.12.0 (linux.x86_64) into $HOME/.local/lib and sets up a symlink in $HOME/.local/bin
 #
 #######  Usage  ###################
 #
@@ -51,9 +51,9 @@ function main() {
 	# shellcheck disable=SC2064	# we want to expand it here since the vars are local to main
 	trap "cd $currentDirQuoted; rm -rf $tmpDirQuoted" EXIT
 	cd "$tmpDir"
-	shellcheckVersion="v0.11.0"
+	shellcheckVersion="v0.12.0"
 	tarFile="shellcheck-$shellcheckVersion.linux.x86_64.tar.xz"
-	expectedSha="8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198 $tarFile"
+	expectedSha="28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754 $tarFile"
 	echo "$expectedSha" >"$tarFile.sha256"
 
 	url="https://github.com/koalaman/shellcheck/releases/download/$shellcheckVersion/$tarFile"
@@ -89,7 +89,7 @@ function main() {
 	fi
 	mv "$shellcheckInTmp" "$shellcheckInHomeLocalLib"
 	if [[ -f "$shellcheckBin" ]]; then
-		rm "$shellcheckBin"
+		rm "$shellcheckBin".
 	fi
 	ln -s "$shellcheckInHomeLocalLib/shellcheck" "$shellcheckBin"
 
