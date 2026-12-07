@@ -109,11 +109,11 @@ function checkArgIsArray() {
 	local -r argNumberOrName=$2
 	shift 2 || traceAndDie "could not shift by 2"
 
-	reg='^declare -a.*'
+	declareARegex='^declare -a.*'
 	local arrayDefinition
 	# we are not failing (with || die...) on this line as the if will fail afterwards
 	arrayDefinition="$(recursiveDeclareP checkArgIsArray_arr)" || traceAndDie "could not get array definition of %s" "${!checkArgIsArray_arr}"
-	if ! [[ $arrayDefinition =~ $reg ]]; then
+	if ! [[ $arrayDefinition =~ $declareARegex ]]; then
 		local funcName
 		funcName=$(getCallerFuncNameButIgnore "exitIfArgIsNotArray" "exitIfArgIsNotArrayOrIsEmpty" "exitIfArgIsNotArrayOrIsNonEmpty")
 		traceAndReturnDying "the passed array \033[0;36m%s\033[0m is broken.\nThe %s argument to %s needs to be a non-associative array, given:\n%s" \
@@ -187,10 +187,10 @@ function checkArgIsArrayWithTuples() {
 	local funcName
 	funcName=$(getCallerFuncNameButIgnore "exitIfArgIsNotArrayWithTuples")
 
-	local arrayDefinition
+	local arrayDefinition declareARegex
 	arrayDefinition=$(recursiveDeclareP checkArgIsArrayWithTuples_paramArr) || traceAndDie "could not get array definition of %s" "${!checkArgIsArrayWithTuples_paramArr}"
-	reg='declare -a.*'
-	if ! [[ "$arrayDefinition" =~ $reg ]]; then
+	declareARegex='declare -a.*'
+	if ! [[ "$arrayDefinition" =~ $declareARegex ]]; then
 		logError "the passed array \033[0;36m%s\033[0m is broken" "${!checkArgIsArrayWithTuples_paramArr}"
 		printf >&2 "The %s argument to %s needs to be a non-associative array containing %s, given:\n" "$argNumberOrName" "$funcName" "$tupleRepresents"
 		echo >&2 "$arrayDefinition"
