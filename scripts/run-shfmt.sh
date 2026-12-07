@@ -26,8 +26,11 @@ function customRunShfmt() {
 		"$scriptsDir"
 		"$dir_of_tegonal_scripts/../spec"
 	)
+	# install-*.doc.sh are github workflow excerpts and not bash
+	# specs are formatted differently (shfmt would remove all indentation)
 	runShfmt dirs \
-		-not -name "install-*.doc.sh" # those are github workflow excerpts and not bash
+		-not -name "install-*.doc.sh" \
+		-not -path "*/spec/*"
 
 	runShfmtPullHooks "$scriptsDir/../.gt"
 }
