@@ -157,10 +157,17 @@ function latestRemoteTag() {
 	fi
 	local -r remote=${1:-"origin"}
 	local -r tagFilter=${2:-".*"}
-	local tag
-	tag=$(remoteTagsSorted "$remote" | grep -P -e "$tagFilter" | tail -n 1) || die "could not get remote tags sorted for remote %s, see above" "$remote"
-	if [[ -z $tag ]]; then
-		die "looks like remote \033[0;36m%s\033[0m does not have a tag yet." "$remote"
+	local tags tag
+	tags=$(remoteTagsSorted "$remote") || die "could not get remote tags sorted for remote %s, see above" "$remote"
+	if [[ -z $tags ]]; then
+		die "remote \033[0;36m%s\033[0m does not have any tags yet." "$remote"
 	fi
+
+	tag=$(grep -P -e "$tagFilter" <<<"$tags" | tail -n 1 || true)
+
+	if [[ -z $tag ]]; then
+		die "remote \033[0;36m%s\033[0m has no tag matching \033[0;36m%s\033[0m." "$remote" "$tagFilter"
+	fi
+
 	echo "$tag"
 }
