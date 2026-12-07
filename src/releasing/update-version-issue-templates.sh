@@ -90,13 +90,13 @@ function updateVersionIssueTemplates() {
 	local yaml
 	find "$directory" '(' -name "*.yml" -o -name "*.yaml" ')' -print0 |
 		while read -r -d $'\0' yaml; do
-			perl -0777 -i \
-				-pe "s/(label:\s*Affected Version[\S\s]+?placeholder:\s*)\"[^\"]+\"/\${1}\"$version\"/g;" \
+			VERSION="$version" perl -0777 -i \
+				-pe 's/(label:\s*Affected Version[\S\s]+?placeholder:\s*)"[^"]+"/${1}"$ENV{VERSION}"/g;' \
 				"$yaml" || returnDying "was not able to update the version in the issue templates" || return $?
 
 			if [[ -n $additionalPattern ]]; then
-				perl -0777 -i \
-					-pe "s/$additionalPattern/\${1}$version\${2}/g;" \
+				ADDITIONAL_PATTERN="$additionalPattern" VERSION="$version" perl -0777 -i \
+					-pe 's/$ENV{ADDITIONAL_PATTERN}/${1}$ENV{VERSION}${2}/g;' \
 					"$yaml" || returnDying "error during the additional replacement, see above" || return $?
 			fi
 		done

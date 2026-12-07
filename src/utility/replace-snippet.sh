@@ -68,8 +68,8 @@ function replaceSnippet() {
 	find "$dir" -name "$pattern" -print0 |
 		while read -r -d $'\0' target; do
 			echo "updating $id in $target"
-			SNIPPET="$snippet" perl -0777 -i \
-				-pe "s@<${id}>[\S\s]+?</${id}>@<${id}>\n<!-- auto-generated, do not modify here but in $source -->\n\n\$ENV{SNIPPET}\n\n</${id}>@g;" \
+			SNIPPET="$snippet" ID="$id" SOURCE="$source" perl -0777 -i \
+				-pe 's@<$ENV{ID}>[\S\s]+?</$ENV{ID}>@<$ENV{ID}>\n<!-- auto-generated, do not modify here but in $ENV{SOURCE} -->\n\n$ENV{SNIPPET}\n\n</$ENV{ID}>@g;' \
 				"$target" || return $?
 		done || return $?
 }

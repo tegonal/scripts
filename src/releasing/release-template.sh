@@ -67,7 +67,7 @@
 #    function releaseScalaLib_afterVersionUpdateHook() {
 #    	# some additional version bumps (assuming version is in scope)
 #    	local version
-#    	perl -0777 -i -pe "s/.../$version/g" "build.sbt"
+#    	VERSION=$version perl -0777 -i -pe 's/.../$ENV{version}/g' "build.sbt"
 #    }
 #
 #    # and then call the function with your pre-configuration settings:
