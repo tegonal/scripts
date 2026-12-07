@@ -78,8 +78,8 @@ We recommend you use the following code at the beginning of your script in case 
 the example below we want to use tegonal's io functions located in `utility/io.sh`):
 
 <setup_tegonal_scripts>
-
 <!-- auto-generated, do not modify here but in src/setup_tegonal_scripts.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -105,52 +105,52 @@ and `utility/log.sh`
 The scripts are ordered by topic:
 
 - [CI](#continuous-integration)
-	- [install shellcheck](#install-shellcheck)
-	- [install shellspec](#install-shellspec)
-	- [install shfmt](#install-shfmt)
-	- [Jelastic](#jelastic)
-		- [deploy](#deploy-to-jelastic)
-		- [utils](#jelastic-utils)
+    - [install shellcheck](#install-shellcheck)
+    - [install shellspec](#install-shellspec)
+    - [install shfmt](#install-shfmt)
+    - [Jelastic](#jelastic)
+        - [deploy](#deploy-to-jelastic)
+        - [utils](#jelastic-utils)
 - [Quality Assurance](#quality-assurance)
-	- [checkHelpCallable](#checkHelpCallable)
-	- [checkParamsAndDefinitionInSync](#checkParamsAndDefinitionInSync)
-	- [runShellcheck](#runshellcheck)
-	- [runShellcheckPullHooks](#runshellcheck-on-pull-hookssh)
-	- [runShellspecIfInstalled](#runshellspecifinstalled)
-	- [runShfmt](#runshfmt)
+    - [checkHelpCallable](#checkHelpCallable)
+    - [checkParamsAndDefinitionInSync](#checkParamsAndDefinitionInSync)
+    - [runShellcheck](#runshellcheck)
+    - [runShellcheckPullHooks](#runshellcheck-on-pull-hookssh)
+    - [runShellspecIfInstalled](#runshellspecifinstalled)
+    - [runShfmt](#runshfmt)
 - [Releasing](#releasing)
-	- [Releasing Files Template](#release-files-template)
-	- [Prepare Files Next Dev Cycle Template](#prepare-files-next-dev-cycle-template)
-	- [Release Template](#release-template)
-	- [Prepare Next Dev Cycle Template](#prepare-next-dev-cycle-template)
-	- [git Pre-Release checks](#git-pre-release-checks)
-	- [sbt sonatype publish](#sbt-sonatype-publish)
-	- [Update Version common steps](#update-version-common-steps)
-	- [Update Version in README](#update-version-in-readme)
-	- [Update Version in bash scripts](#update-version-in-bash-scripts)
-	- [Update Version in issue templates](#update-version-in-issue-templates)
-	- [Toggle main/release sections](#toggle-mainrelease-sections)
-	- [Hide/Show sneak-peek banner](#hideshow-sneak-peek-banner)
+    - [Releasing Files Template](#release-files-template)
+    - [Prepare Files Next Dev Cycle Template](#prepare-files-next-dev-cycle-template)
+    - [Release Template](#release-template)
+    - [Prepare Next Dev Cycle Template](#prepare-next-dev-cycle-template)
+    - [git Pre-Release checks](#git-pre-release-checks)
+    - [sbt sonatype publish](#sbt-sonatype-publish)
+    - [Update Version common steps](#update-version-common-steps)
+    - [Update Version in README](#update-version-in-readme)
+    - [Update Version in bash scripts](#update-version-in-bash-scripts)
+    - [Update Version in issue templates](#update-version-in-issue-templates)
+    - [Toggle main/release sections](#toggle-mainrelease-sections)
+    - [Hide/Show sneak-peek banner](#hideshow-sneak-peek-banner)
 
 - [Script Utilities](#script-utilities)
-	- [array utils](#array-utils)
-	- [Ask functions](#ask-functions)
-	- [cleanups](#cleanups)
-	- [Checks](#checks)
-	- [date utils](#date-utils)
-	- [git utils](#git-utils)
-	- [GPG Utils](#gpg-utils)
-	- [Http functions](#http-functions)
-	- [IO functions](#io-functions)
-	- [Log functions](#log-functions)
-	- [Parse arguments](#parse-arguments)
-	- [Parse utils](#parse-utils)
-	- [Recursive `declare -p`](#recursive-declare--p)
-	- [Replace Snippets](#replace-snippets)
-	- [Secret utils](#secret-utils)
-	- [`source` once](#source-once)
-	- [string utils](#string-utils)
-	- [Update Documentation](#update-bash-documentation)
+    - [array utils](#array-utils)
+    - [Ask functions](#ask-functions)
+    - [cleanups](#cleanups)
+    - [Checks](#checks)
+    - [date utils](#date-utils)
+    - [git utils](#git-utils)
+    - [GPG Utils](#gpg-utils)
+    - [Http functions](#http-functions)
+    - [IO functions](#io-functions)
+    - [Log functions](#log-functions)
+    - [Parse arguments](#parse-arguments)
+    - [Parse utils](#parse-utils)
+    - [Recursive `declare -p`](#recursive-declare--p)
+    - [Replace Snippets](#replace-snippets)
+    - [Secret utils](#secret-utils)
+    - [`source` once](#source-once)
+    - [string utils](#string-utils)
+    - [Update Documentation](#update-bash-documentation)
 
 # Continuous Integration
 
@@ -162,8 +162,8 @@ Installs shellcheck. Most likely, you want to use it together with [runShellchec
 Following an example:
 
 <ci-install-shellcheck>
-
 <!-- auto-generated, do not modify here but in src/ci/install-shellcheck.sh.doc -->
+
 ```bash
 # run the install-shellcheck.sh in your github/gitlab workflow
 # for instance, assuming you fetched this file via gt and remote name is tegonal-scripts
@@ -183,8 +183,8 @@ jobs:
 ## Install shellspec
 
 <ci-install-shellspec>
-
 <!-- auto-generated, do not modify here but in src/ci/install-shellspec.sh.doc -->
+
 ```bash
 # run the install-shellspec in your github/gitlab workflow
 # for instance, assuming you fetched this file via gt and remote name is tegonal-scripts
@@ -204,8 +204,8 @@ jobs:
 ## Install shfmt
 
 <ci-install-shfmt>
-
 <!-- auto-generated, do not modify here but in src/ci/install-shfmt.sh.doc -->
+
 ```bash
 # run the install-shfmt.sh in your github/gitlab workflow
 # for instance, assuming you fetched this file via gt and remote name is tegonal-scripts
@@ -231,8 +231,8 @@ The scripts under this topic (in directory `ci/jelastic`) help out when dealing 
 Helper function which performs a signin and redeploycontainers
 
 <ci-jelastic-deploy>
-
 <!-- auto-generated, do not modify here but in src/ci/jelastic/deploy.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -263,20 +263,20 @@ In a GitHub workflow you would use it as follows:
 
 ```yaml
 jobs:
-	steps:
-		-   name: deploy shellcheck v0.8.0
-		run: |
-			./lib/tegonal-scripts/src/ci/jelastic/deploy.sh \
-			  -l "$JELASTIC_LOGIN" -p "$JELASTIC_PASSWORD" -u "$JELASTIC_PLATFORM_URL" \
-			  -e "test" -n cp \
-			  -t "$DOCKER_IMAGE_VERSION"
+    steps:
+        -   name: deploy shellcheck v0.8.0
+        run: |
+            ./lib/tegonal-scripts/src/ci/jelastic/deploy.sh \
+              -l "$JELASTIC_LOGIN" -p "$JELASTIC_PASSWORD" -u "$JELASTIC_PLATFORM_URL" \
+              -e "test" -n cp \
+              -t "$DOCKER_IMAGE_VERSION"
 ```
 
 Help:
 
 <ci-jelastic-deploy-help>
-
 <!-- auto-generated, do not modify here but in src/ci/jelastic/deploy.sh -->
+
 ```text
 Parameters:
 -l|--login       The user who logs in
@@ -300,8 +300,8 @@ v5.4.0-SNAPSHOT
 The most important functions are defined in this file: jelastic_signin which in turn uses the generic jelastic_exec
 
 <ci-jelastic-utils>
-
 <!-- auto-generated, do not modify here but in src/ci/jelastic/utils.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -341,8 +341,8 @@ of the [release scripts](#releasing). With this check you get at least an idea i
 update to a newer version. Following an example:
 
 <qa-check-help-callable>
-
 <!-- auto-generated, do not modify here but in src/qa/check-help-callable.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -373,8 +373,8 @@ The idea behind those two files and additionally an optional `*.default-args.sou
 through multiple functions which all make use of [parse-arguments](#parse-arguments) and reduce duplication.
 
 <qa-check-params-and-definition-in-sync>
-
 <!-- auto-generated, do not modify here but in src/qa/check-params-and-definition-in-sync.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -536,8 +536,8 @@ passed to `shellcheck` via `-P` parameter) and optionally additional arguments w
 It then executes shellcheck for each *.sh in these directories with predefined settings for shellcheck.
 
 <qa-run-shellcheck>
-
 <!-- auto-generated, do not modify here but in src/qa/run-shellcheck.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -569,8 +569,8 @@ Utility function which checks if shellspec is installed and if so executes it an
 Intended to be used in before-pr.sh where contributors shall not be forced to have shellspec installed
 
 <qa-run-shellspec-if-installed>
-
 <!-- auto-generated, do not modify here but in src/qa/run-shellspec-if-installed.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -595,8 +595,8 @@ A function which expects the name of an array of dirs as first argument and opti
 are passed to the `find` command. It then executes shfmt for each *.sh in these directories.
 
 <qa-run-shfmt>
-
 <!-- auto-generated, do not modify here but in src/qa/run-shfmt.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -649,8 +649,8 @@ regarding the version and as explained, in the releaseHook, it signs the files t
 Help:
 
 <releasing-release-files-template-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/release-files-template.sh -->
+
 ```text
 Parameters:
 -v                            The version to release in the format vX.Y.Z(-RC...)
@@ -677,8 +677,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-release-files-template>
-
 <!-- auto-generated, do not modify here but in src/releasing/release-files-template.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -743,8 +743,8 @@ it uses the [prepare next dev cycle template](#prepare-next-dev-cycle-template) 
 conventions.
 
 <releasing-prepare-files-next-dev-cycle-template-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/prepare-files-next-dev-cycle-template.sh -->
+
 ```text
 Parameters:
 -v                            The version for which we prepare the dev cycle
@@ -765,8 +765,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-prepare-files-next-dev-cycle-template>
-
 <!-- auto-generated, do not modify here but in src/releasing/prepare-files-next-dev-cycle-template.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -837,8 +837,8 @@ It then executes the following steps:
 Help:
 
 <releasing-release-template-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/release-template.sh -->
+
 ```text
 Parameters:
 -v                            The version to release in the format vX.Y.Z(-RC...)
@@ -864,8 +864,8 @@ v5.4.0-SNAPSHOT
 Full example:
 
 <releasing-release-template>
-
 <!-- auto-generated, do not modify here but in src/releasing/release-template.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -926,8 +926,8 @@ uses [update-version-common-steps.sh](#update-version-common-steps)
 Help:
 
 <releasing-prepare-next-dev-cycle-template-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/prepare-next-dev-cycle-template.sh -->
+
 ```text
 Parameters:
 -v                            The version for which we prepare the dev cycle
@@ -949,8 +949,8 @@ v5.4.0-SNAPSHOT
 Full example:
 
 <releasing-prepare-next-dev-cycle-template>
-
 <!-- auto-generated, do not modify here but in src/releasing/prepare-next-dev-cycle-template.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1003,8 +1003,8 @@ it assists you in pulling/rebasing etc. in case you are on the wrong branch or b
 Help:
 
 <releasing-pre-release-checks-git-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/pre-release-checks-git.sh -->
+
 ```text
 Parameters:
 -v            The version to release in the format vX.Y.Z(-RC...)
@@ -1022,8 +1022,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-pre-release-checks-git>
-
 <!-- auto-generated, do not modify here but in src/releasing/pre-release-checks-git.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1049,10 +1049,10 @@ like:
 
 ```sbt
 credentials += Credentials(
-	"Sonatype Nexus Repository Manager",
-	"oss.sonatype.org",
-	sys.env.getOrElse("SONATYPE_USER", ""),
-	sys.env.getOrElse("SONATYPE_PW", "")
+		"Sonatype Nexus Repository Manager",
+		"oss.sonatype.org",
+		sys.env.getOrElse("SONATYPE_USER", ""),
+		sys.env.getOrElse("SONATYPE_PW", "")
 )
 ```
 
@@ -1062,8 +1062,8 @@ them in without exporting them.
 Full example:
 
 <releasing-sbt-publish-to-sonatype>
-
 <!-- auto-generated, do not modify here but in src/releasing/sbt-publish-to-sonatype.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1104,8 +1104,8 @@ Performs several `releasing` scripts defined in the following sections:
 Help:
 
 <releasing-update-version-common-steps-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/update-version-common-steps.sh -->
+
 ```text
 Parameters:
 --for-release   true if update is for release in which case we hide the sneak-peek banner and toggle sections for release, if false then we show the sneak-peek banner and toggle the section for development
@@ -1125,8 +1125,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-update-version-common-steps>
-
 <!-- auto-generated, do not modify here but in src/releasing/update-version-common-steps.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1182,8 +1182,8 @@ For instance, the [README of v2.0.0](<ANY_URL>/tree/v2.0.0/...)
 Help:
 
 <releasing-update-version-README-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/update-version-README.sh -->
+
 ```text
 Parameters:
 -v             The version to release in the format vX.Y.Z(-RC...)
@@ -1213,8 +1213,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-update-version-README>
-
 <!-- auto-generated, do not modify here but in src/releasing/update-version-README.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1241,8 +1241,8 @@ Sets the version placed before the `Description` section accordingly.
 Help:
 
 <releasing-update-version-scripts-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/update-version-scripts.sh -->
+
 ```text
 Parameters:
 -v               The version to release in the format vX.Y.Z(-RC...)
@@ -1272,8 +1272,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-update-version-scripts>
-
 <!-- auto-generated, do not modify here but in src/releasing/update-version-scripts.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1300,8 +1300,8 @@ Replaces the `placeholder` of the `Affected Version` field in the given y (a)ml 
 Help:
 
 <releasing-update-version-issue-templates-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/update-version-issue-templates.sh -->
+
 ```text
 Parameters:
 -v               The version to release in the format vX.Y.Z(-RC...)
@@ -1331,8 +1331,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-update-version-issue-templates>
-
 <!-- auto-generated, do not modify here but in src/releasing/update-version-issue-templates.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1378,8 +1378,8 @@ depending on the passed command:
 Help:
 
 <releasing-toggle-sections-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/toggle-sections.sh -->
+
 ```text
 Parameters:
 -c|--command   either 'main' or 'release'
@@ -1404,8 +1404,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-toggle-sections>
-
 <!-- auto-generated, do not modify here but in src/releasing/toggle-sections.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1433,8 +1433,8 @@ and show it again in the new dev cycle.
 Help:
 
 <releasing-sneak-peek-banner-help>
-
 <!-- auto-generated, do not modify here but in src/releasing/sneak-peek-banner.sh -->
+
 ```text
 Parameters:
 -c|--command   either 'show' or 'hide'
@@ -1459,8 +1459,8 @@ v5.4.0-SNAPSHOT
 Full usage example:
 
 <releasing-sneak-peek-banner>
-
 <!-- auto-generated, do not modify here but in src/releasing/sneak-peek-banner.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1489,8 +1489,8 @@ The scripts under this topic (in directory `utility`) are useful for bash progra
 Utility functions when dealing with arrays.
 
 <utility-array-utils>
-
 <!-- auto-generated, do not modify here but in src/utility/array-utils.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1556,6 +1556,7 @@ declare -a withoutBobAndCarol
 # element of the tuple where each tuple has 3 elements (defined by the second argument).
 arrDropTuplesByKey attendees 3 bob carol
 declare -p withoutBobAndCarol
+
 ```
 
 </utility-array-utils>
@@ -1565,8 +1566,8 @@ declare -p withoutBobAndCarol
 Utility functions to interact with the user.
 
 <utility-ask>
-
 <!-- auto-generated, do not modify here but in src/utility/ask.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1598,8 +1599,8 @@ echo "$answer"
 Utility functions which shall help to keep your repo clean and tidy.
 
 <utility-cleanups>
-
 <!-- auto-generated, do not modify here but in src/utility/cleanups.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1627,8 +1628,8 @@ function cleanupOnPushToMain() {
 Utility functions which check some conditions like is passed arg the correct type etc.
 
 <utility-checks>
-
 <!-- auto-generated, do not modify here but in src/utility/checks.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1709,8 +1710,8 @@ exitIfPathNamedIsOutsideOf "$myVar4/plugins.txt" "plugins" "$currentDir"
 Date utils around `date` and co
 
 <utility-date-utils>
-
 <!-- auto-generated, do not modify here but in src/utility/date-utils.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1756,8 +1757,8 @@ elapsedSecondsBasedOnTimestampInMs "$startTimestampInMs"
 Utility functions around `git`.
 
 <utility-git-utils>
-
 <!-- auto-generated, do not modify here but in src/utility/git-utils.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1817,8 +1818,8 @@ echo "latest tag in the major 1.x.x series on origin without release candidates:
 Utility functions which hopefully make it easier for you to deal with `gpg`
 
 <utility-gpg-utils>
-
 <!-- auto-generated, do not modify here but in src/utility/gpg-utils.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1889,8 +1890,8 @@ listSignaturesAndHighlightKey 4B78012139378220 .gt/remotes/tegonal-scripts/publi
 ## IO functions
 
 <utility-io>
-
 <!-- auto-generated, do not modify here but in src/utility/io.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1925,8 +1926,8 @@ deleteDirChmod777 ".git"
 Utility functions to log messages including a severity level where logError writes to stderr
 
 <utility-log>
-
 <!-- auto-generated, do not modify here but in src/utility/log.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2017,8 +2018,8 @@ We provide three scripts helping in parsing command line arguments:
 Full usage example:
 
 <utility-parse-args>
-
 <!-- auto-generated, do not modify here but in src/utility/parse-args.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2073,8 +2074,8 @@ maintenance.
 Full usage example:
 
 <utility-parse-fn-args>
-
 <!-- auto-generated, do not modify here but in src/utility/parse-fn-args.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2119,8 +2120,8 @@ function myFunctionWithVarargs() {
 Full usage example:
 
 <utility-parse-commands>
-
 <!-- auto-generated, do not modify here but in src/utility/parse-commands.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2167,8 +2168,8 @@ parseCommands commands "$MY_LIB_VERSION" sourceCommand "my_lib_" "$@"
 Utility functions when parsing (see also [Parse arguments](#parse-arguments)).
 
 <utility-parse-utils>
-
 <!-- auto-generated, do not modify here but in src/utility/parse-utils.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2206,8 +2207,8 @@ function myVersionPrinter() {
 Utility function to find out the initial `declare` statement after following `declare -n` statements
 
 <utility-recursive-declare-p>
-
 <!-- auto-generated, do not modify here but in src/utility/recursive-declare-p.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 # shellcheck disable=SC2034
@@ -2248,8 +2249,8 @@ handy.
 Full usage example:
 
 <utility-replace-snippet>
-
 <!-- auto-generated, do not modify here but in src/utility/replace-snippet.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2292,8 +2293,8 @@ cat "$file"
 Utility functions around secrets and `secret-tool`.
 
 <utility-secret-utils>
-
 <!-- auto-generated, do not modify here but in src/utility/secret-utils.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2331,8 +2332,8 @@ getSecretViaSecretToolOrPromptAndStore "group" "key" "label as shown in e.g. sea
 Establishes a guard by creating a variable based on the file which shall be sourced.
 
 <utility-source-once>
-
 <!-- auto-generated, do not modify here but in src/utility/source-once.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2371,8 +2372,8 @@ printf -v "$guard" "%s" "true"
 String processing utils
 
 <utility-string-utils>
-
 <!-- auto-generated, do not modify here but in src/utility/string-utils.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -2402,8 +2403,8 @@ Moreover, it uses [Replace Snippets](#replace-snippets) to update a correspondin
 Full usage example:
 
 <utility-update-bash-docu>
-
 <!-- auto-generated, do not modify here but in src/utility/update-bash-docu.sh.doc -->
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail

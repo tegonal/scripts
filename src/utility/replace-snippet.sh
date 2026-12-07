@@ -69,7 +69,7 @@ function replaceSnippet() {
 		while read -r -d $'\0' target; do
 			echo "updating $id in $target"
 			SNIPPET="$snippet" perl -0777 -i \
-				-pe "s@<${id}>[\S\s]+</${id}>@<${id}>\n\n<!-- auto-generated, do not modify here but in $source -->\n\$ENV{SNIPPET}\n\n</${id}>@g;" \
+				-pe "s@<${id}>[\S\s]+?</${id}>@<${id}>\n<!-- auto-generated, do not modify here but in $source -->\n\n\$ENV{SNIPPET}\n\n</${id}>@g;" \
 				"$target" || return $?
 		done || return $?
 }
