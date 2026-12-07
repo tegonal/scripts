@@ -654,7 +654,7 @@ Help:
 ```text
 Parameters:
 -v                            The version to release in the format vX.Y.Z(-RC...)
--k|key                        The GPG private key which shall be used to sign the files
+-k|--key                      The GPG private key which shall be used to sign the files
 --sign-fn                     Function which is called to determine what files should be signed. It should be based find and allow to pass further arguments (we will i.a. pass -print0)
 -b|--branch                   (optional) The expected branch which is currently checked out -- default: main
 -nv|--next-version            (optional) the version to use for prepare-next-dev-cycle -- default: is next minor based on version
