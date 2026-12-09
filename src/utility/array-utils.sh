@@ -139,7 +139,7 @@ function arrFilter() {
 		if "$predicate" "$entry" "$i"; then
 			arrFilter_arrOut+=("$entry")
 		fi
-	done
+	done || return $?
 }
 
 # since 4.13.0
@@ -186,7 +186,7 @@ function arrPartitionTuples() {
 		else
 			arrPartitionTuples_arrFalse+=("${arrPartitionTuples_tuple[@]}")
 		fi
-	done
+	done || return $?
 }
 
 # since 4.13.0
@@ -222,7 +222,7 @@ function arrPartitionTuplesByKey() {
 			traceAndDie "got an empty tuple key which is illegal"
 		fi
 		arrPartitionTuplesByKey_keys["$arrPartitionTuplesByKey_key"]=0
-	done
+	done || return $?
 
 	# shellcheck disable=SC2329   # is passed by name to arrPartitionTuples
 	function arrPartitionTuplesByKey_fn() {
@@ -238,7 +238,7 @@ function arrPartitionTuplesByKey() {
 		if ((arrPartitionTuplesByKey_keys["$arrPartitionTuplesByKey_key"] == 0)); then
 			arrPartitionTuplesByKey_missing+=("$arrPartitionTuplesByKey_key")
 		fi
-	done
+	done || return $?
 	if ((${#arrPartitionTuplesByKey_missing[@]} > 0)); then
 		traceAndDie "the following keys were not found as first entry of a tuple in ${!arrPartitionTuplesByKey_arrIn}: ${arrPartitionTuplesByKey_missing[*]}"
 	fi
@@ -332,6 +332,6 @@ function arrStringEntryMaxLength() {
 		if ((length > maxLength)); then
 			maxLength=$length
 		fi
-	done
+	done || return $?
 	echo "$maxLength"
 }

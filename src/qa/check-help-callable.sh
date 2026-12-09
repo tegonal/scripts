@@ -57,7 +57,7 @@ function checkHelpCallable() {
 		local status=0
 		"$script" --help >/dev/null || status=$?
 		[[ $status -eq 99 ]] || die "looks like calling %s failed unexpectedly, see above" "$script"
-	done
+	done || return $?
 	logSuccess "given scripts called with --help and all exited with 99"
 }
 

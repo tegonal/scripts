@@ -98,7 +98,7 @@ function updateVersionScripts() {
 					-pe 's/$ENV{ADDITIONAL_PATTERN}/${1}$ENV{VERSION}${2}/g;' \
 					"$script" || returnDying "error during the additional replacement, see above" || return $?
 			fi
-		done
+		done || return $?
 }
 ${__SOURCED__:+return}
 updateVersionScripts "$@"

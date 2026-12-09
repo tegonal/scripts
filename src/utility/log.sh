@@ -195,7 +195,7 @@ function printStackTrace() {
 			echo >&2 " ..."
 			break
 		fi
-	done
+	done || return $?
 }
 
 function traceAndDie() {

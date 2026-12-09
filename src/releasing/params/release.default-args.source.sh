@@ -23,4 +23,4 @@
 # shellcheck disable=SC2154		# we assume default-args is sourced after params-definition
 for var in "${release_hideFromUser[@]}"; do
 	unset "$var"
-done
+done || return $?

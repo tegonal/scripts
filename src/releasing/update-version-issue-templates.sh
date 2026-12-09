@@ -99,7 +99,7 @@ function updateVersionIssueTemplates() {
 					-pe 's/$ENV{ADDITIONAL_PATTERN}/${1}$ENV{VERSION}${2}/g;' \
 					"$yaml" || returnDying "error during the additional replacement, see above" || return $?
 			fi
-		done
+		done || return $?
 }
 ${__SOURCED__:+return}
 updateVersionIssueTemplates "$@"

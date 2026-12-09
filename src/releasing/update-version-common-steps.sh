@@ -98,7 +98,7 @@ function updateVersionCommonSteps() {
 				"$versionParamPatternLong" "$version" \
 				"$additionalPatternParamPatternLong" "$additionalPattern" \
 				-d "$script" || return $?
-		done
+		done || return $?
 
 	if [[ $forRelease == true ]]; then
 		updateVersionReadme \

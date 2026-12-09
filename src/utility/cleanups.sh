@@ -63,5 +63,5 @@ function removeUnusedSignatures() {
 				logInfo "remove unused signature \033[0;36m%s\033[0m as the corresponding file does no longer exist" "$sigFile"
 				rm "$sigFile"
 			fi
-		done
+		done || return $?
 }

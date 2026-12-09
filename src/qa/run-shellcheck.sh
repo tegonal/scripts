@@ -70,7 +70,7 @@ function runShellcheck() {
 		if ! find "$path" -maxdepth 1 -path "$path" >/dev/null; then
 			die "cannot find in path %s, see above" "$path"
 		fi
-	done
+	done || return $?
 
 	shellcheck --version
 
