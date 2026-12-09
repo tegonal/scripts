@@ -52,11 +52,11 @@ function checkHelpCallable() {
 	shift 1 || traceAndDie "could not shift by 1"
 	exitIfArgIsNotArrayOrIsEmpty checkHelpCallable_arr 1
 
-	local script
-	for script in "${checkHelpCallable_arr[@]}"; do
-		local status=0
-		"$script" --help >/dev/null || status=$?
-		[[ $status -eq 99 ]] || die "looks like calling %s failed unexpectedly, see above" "$script"
+	local checkHelpCallable_script
+	for checkHelpCallable_script in "${checkHelpCallable_arr[@]}"; do
+		local checkHelpCallable_status=0
+		"$checkHelpCallable_script" --help >/dev/null || checkHelpCallable_status=$?
+		[[ $checkHelpCallable_status -eq 99 ]] || die "looks like calling %s failed unexpectedly, see above" "$checkHelpCallable_script"
 	done || return $?
 	logSuccess "given scripts called with --help and all exited with 99"
 }

@@ -61,8 +61,11 @@ function runShfmt() {
 
 	exitIfArgIsNotArrayOrIsEmpty runShfmt_paths 1
 
+	# we copy the array so that we don't have to prefix every variable in this function to avoid name clashes
+	local -ra paths=("${runShfmt_paths[@]}")
+
 	local path
-	for path in "${runShfmt_paths[@]}"; do
+	for path in "${paths[@]}"; do
 		if ! find "$path" -maxdepth 1 -path "$path" >/dev/null; then
 			die "cannot find in path %s, see above" "$path"
 		fi
@@ -76,7 +79,7 @@ function runShfmt() {
 	if ! while read -r -d $'\0' script; do
 		shfmt -l -w "$script" || hadErrors=true
 	done < <(
-		find "${runShfmt_paths[@]}" -name '*.sh' "$@" -print0 ||
+		find "${paths[@]}" -name '*.sh' "$@" -print0 ||
 			# `while read` will fail because there is no \0
 			true
 	); then
@@ -86,9 +89,9 @@ function runShfmt() {
 	if [[ $hadErrors == true ]]; then
 		die "There were errors during shfmt, see above"
 	else
-		local runShfmt_paths_as_string
-		runShfmt_paths_as_string=$(joinByChar $'\n' "${runShfmt_paths[@]}")
-		logSuccess "formatted all files in paths:\n%s" "$runShfmt_paths_as_string"
+		local paths_as_string
+		paths_as_string=$(joinByChar $'\n' "${paths[@]}")
+		logSuccess "formatted all files in paths:\n%s" "$paths_as_string"
 	fi
 }
 
