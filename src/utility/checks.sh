@@ -228,9 +228,9 @@ function checkArgIsArrayWithTuples() {
 			fi
 			for ((j = i; j < length; ++j)); do
 				printf >&2 '"%s" ' "${checkArgIsArrayWithTuples_paramArr[$j]}"
-			done
+			done || return $?
 			printf >&2 "\n"
-		done
+		done || return $?
 		printStackTrace
 		exit 9
 	fi
@@ -341,7 +341,7 @@ function exitIfVarsNotAlreadySetBySource() {
 		if ! [[ -v "$varName" ]] || [[ -z ${!varName} ]]; then
 			traceAndDie "looks like \$%s was not defined by %s where this file (%s) was sourced" "$varName" "${BASH_SOURCE[2]:-${BASH_SOURCE[1]}}" "${BASH_SOURCE[0]}"
 		fi
-	done
+	done || return $?
 }
 
 function exitIfVariablesNotDeclared() {
@@ -349,7 +349,7 @@ function exitIfVariablesNotDeclared() {
 		if ! declare -p "$variableName" &>/dev/null; then
 			traceAndDie "variable \033[0;36m%s\033[0m must be declared before use" "$variableName"
 		fi
-	done
+	done || return $?
 }
 
 function checkPathIsInsideOf() {
@@ -411,7 +411,7 @@ getCallerFuncNameButIgnore() {
 					skip=true
 					break
 				fi
-			done
+			done || return $?
 		fi
 
 		if [[ $skip == false ]]; then
@@ -419,7 +419,7 @@ getCallerFuncNameButIgnore() {
 			return 0
 		fi
 		((++index))
-	done
+	done || return $?
 
 	echo "<could not determine function name, see stacktrace below>"
 }

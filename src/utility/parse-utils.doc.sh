@@ -17,7 +17,7 @@ function myParseFunction() {
 			printVersion "$MY_LIBRARY_VERSION"
 		fi
 		#...
-	done
+	done || return $?
 }
 
 function myVersionPrinter() {

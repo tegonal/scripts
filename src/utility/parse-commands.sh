@@ -181,7 +181,7 @@ function parse_commands_printHelp() {
 		else
 			echo "$name"
 		fi
-	done
+	done || return $?
 	echo ""
 	echo "--help     prints this help"
 	echo "--version  prints the version of this script"

@@ -28,7 +28,7 @@ for file in "${release_hideFromUser[@]}"; do
 	if [[ "$file" != "releaseHook" ]]; then
 		releaseFiles_hideFromUser+=("$file")
 	fi
-done
+done || return $?
 arrDropTuplesByKey releaseFilesTemplateParams 3 releaseFiles_sameAsFilesTemplateWithSomeExceptions \
 	"${releaseFiles_hideFromUser[@]}"
 local -ra releaseFiles_sameAsFilesTemplateWithSomeExceptions

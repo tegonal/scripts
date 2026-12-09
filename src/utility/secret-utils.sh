@@ -145,7 +145,7 @@ function promptForSecret() {
 			promptForSecret_password+="$promptForSecret_char"
 			printf "*"
 		fi
-	done
+	done || return $?
 	stty echo
 
 	printf "\n"

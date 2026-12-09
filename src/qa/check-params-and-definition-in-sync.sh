@@ -65,7 +65,7 @@ function checkParamsAndDefinitionInSync() {
 		local constantsFile
 		for constantsFile in "$@"; do
 			constants+="$(cat "$constantsFile")"$'\n' || die "could not read $constantsFile"
-		done
+		done || return $?
 	fi
 
 	exitIfArgIsNotArrayOrIsEmpty checkParamsAndDefinitionInSync_paths 1
@@ -75,7 +75,7 @@ function checkParamsAndDefinitionInSync() {
 		if ! find "$path" -maxdepth 1 -path "$path" >/dev/null; then
 			die "cannot find in path %s, see above" "$path"
 		fi
-	done
+	done || return $?
 
 	local -i foundErrors=0
 	local -i numOfFiles=0
@@ -119,7 +119,7 @@ function checkParamsAndDefinitionInSync() {
 					logError "could not find paramPatternLong definition \033[0;36mlocal -r %s\033[0m in definition file %s nor in constants file %s" "$paramPatternLong" "$definitionFile" "$constantsFile"
 				fi
 			fi
-		done
+		done || return $?
 
 		local paramDefinition param patternVar expectedPatternVar expectedPatternVarLong
 		for paramDefinition in $paramDefinitions; do
@@ -138,7 +138,7 @@ function checkParamsAndDefinitionInSync() {
 				logError "pattern variable \033[0;36m%s\033[0m used for param \033[0;36m%s\033[0m in %s does not follow the naming convention \033[0;36m%s\033[0m or \033[0;36m%s\033[0m" \
 					"$patternVar" "$param" "$definitionFile" "$expectedPatternVar" "$expectedPatternVarLong"
 			fi
-		done
+		done || return $?
 
 		if grep -P "source.*\.params-definition\.source\.sh" -- "$paramsFile"; then
 			((++foundErrors))

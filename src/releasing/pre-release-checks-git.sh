@@ -152,7 +152,7 @@ function preReleaseCheckGit() {
 		else
 			return 1
 		fi
-	done
+	done || return $?
 }
 
 ${__SOURCED__:+return}

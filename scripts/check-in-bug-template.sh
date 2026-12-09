@@ -31,7 +31,7 @@ function checkInBugTemplate() {
 				if ! grep --fixed-strings -e "$path" -- "$scriptsDir/../$bugReportPath" >/dev/null; then
 					echo "- $path"
 				fi
-			done
+			done || return $?
 	) || die "could not determine whether files are missing in %s or not, see above" "$bugReportPath"
 
 	if [[ $missingInBugTemplate != "" ]]; then
