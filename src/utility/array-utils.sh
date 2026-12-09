@@ -288,27 +288,27 @@ function arrTakeEveryX() {
 	local -rn arrTakeEveryX_arrIn=$1
 	# shellcheck disable=SC2034   # is passed by name to arrFilter
 	local -rn arrTakeEveryX_arrOut=$2
-	local -r moduloTmp=$3
-	local -r offsetTmp=$4
+	local -r arrTakeEveryX_moduloTmp=$3
+	local -r arrTakeEveryX_offsetTmp=$4
 	shift 4 || traceAndDie "could not shift by 4"
 
-	exitIfArgIsNotInt "$moduloTmp" 3
-	exitIfArgIsNotInt "$offsetTmp" 4
-	local -ri modulo=$moduloTmp
-	local -ri offset=$offsetTmp
-	if ((modulo <= 0)); then
-		traceAndDie "modulo must be greater than 0, was %s" "$modulo"
+	exitIfArgIsNotInt "$arrTakeEveryX_moduloTmp" 3
+	exitIfArgIsNotInt "$arrTakeEveryX_offsetTmp" 4
+	local -ri arrTakeEveryX_modulo=$arrTakeEveryX_moduloTmp
+	local -ri arrTakeEveryX_offset=$arrTakeEveryX_offsetTmp
+	if ((arrTakeEveryX_modulo <= 0)); then
+		traceAndDie "modulo must be greater than 0, was %s" "$arrTakeEveryX_modulo"
 	fi
-	if ((offset < 0)); then
-		traceAndDie "offset must be greater than or equal to 0, was %s" "$offset"
+	if ((arrTakeEveryX_offset < 0)); then
+		traceAndDie "offset must be greater than or equal to 0, was %s" "$arrTakeEveryX_offset"
 	fi
 
 	# arrFilter will check that arrTakeEveryX_arrIn and arrTakeEveryX_arrOut are arrays and arrOut non empty
 
 	# shellcheck disable=SC2329   # is passed by name to arrFilter
 	function arrTakeEveryX_fn() {
-		local -r index=$2
-		(((index - offset) % modulo == 0))
+		local -r arrTakeEveryX_index=$2
+		(((arrTakeEveryX_index - arrTakeEveryX_offset) % arrTakeEveryX_modulo == 0))
 	}
 	arrFilter arrTakeEveryX_arrIn arrTakeEveryX_arrOut arrTakeEveryX_fn
 	unset arrTakeEveryX_fn
@@ -325,13 +325,13 @@ function arrStringEntryMaxLength() {
 	shift 1 || traceAndDie "could not shift by 1"
 	exitIfArgIsNotArray arrStringEntryMaxLength_arr 1
 
-	local -i i maxLength=0 arrLength="${#arrStringEntryMaxLength_arr[@]}"
-	for ((i = 0; i < arrLength; ++i)); do
+	local -i i arrStringEntryMaxLength_maxLength=0 arrStringEntryMaxLength_arrLength="${#arrStringEntryMaxLength_arr[@]}"
+	for ((i = 0; i < arrStringEntryMaxLength_arrLength; ++i)); do
 		local entry="${arrStringEntryMaxLength_arr[i]}"
 		local length=${#entry}
-		if ((length > maxLength)); then
-			maxLength=$length
+		if ((length > arrStringEntryMaxLength_maxLength)); then
+			arrStringEntryMaxLength_maxLength=$length
 		fi
 	done || return $?
-	echo "$maxLength"
+	echo "$arrStringEntryMaxLength_maxLength"
 }
