@@ -59,6 +59,11 @@ function checkParamsAndDefinitionInSync() {
 	fi
 	local -rn checkParamsAndDefinitionInSync_paths=$1
 	shift 1 || traceAndDie "could not shift by 1"
+
+	exitIfArgIsNotArrayOrIsEmpty checkParamsAndDefinitionInSync_paths 1
+	# we copy the array so that we don't have to prefix every variable in this function to avoid name clashes
+	local -ra paths=("${checkParamsAndDefinitionInSync_paths[@]}")
+
 	local constantsFile
 	local constants=""
 	if (($# >= 1)); then
@@ -68,10 +73,8 @@ function checkParamsAndDefinitionInSync() {
 		done || return $?
 	fi
 
-	exitIfArgIsNotArrayOrIsEmpty checkParamsAndDefinitionInSync_paths 1
-
 	local path
-	for path in "${checkParamsAndDefinitionInSync_paths[@]}"; do
+	for path in "${paths[@]}"; do
 		if ! find "$path" -maxdepth 1 -path "$path" >/dev/null; then
 			die "cannot find in path %s, see above" "$path"
 		fi
@@ -173,7 +176,7 @@ function checkParamsAndDefinitionInSync() {
 	done < <(
 		# using find here instead of find ... | while so that we can write foundErrors
 		# we cannot do this when using the pipe approach as it will use a subshell for while
-		find "${checkParamsAndDefinitionInSync_paths[@]}" -name '*.params.source.sh' -print0 ||
+		find "${paths[@]}" -name '*.params.source.sh' -print0 ||
 			# `while read` will fail because there is no \0
 			true
 	); then
@@ -182,9 +185,9 @@ function checkParamsAndDefinitionInSync() {
 	fi
 
 	if [[ $foundErrors -eq 0 ]]; then
-		local checkParamsAndDefinitionInSync_paths_as_string
-		checkParamsAndDefinitionInSync_paths_as_string=$(joinByChar $'\n' "${checkParamsAndDefinitionInSync_paths[@]}")
-		logSuccess "%s params.source.sh files in sync with their params-definition.source.sh in paths:\n%s" "$numOfFiles" "$checkParamsAndDefinitionInSync_paths_as_string"
+		local paths_as_string
+		paths_as_string=$(joinByChar $'\n' "${paths[@]}")
+		logSuccess "%s params.source.sh files in sync with their params-definition.source.sh in paths:\n%s" "$numOfFiles" "$paths_as_string"
 	else
 		returnDying "%s params.source.sh files are not in sync with their params-definition.source.sh, see errors above (%s are in sync)" "$foundErrors" "$((numOfFiles - foundErrors))"
 	fi

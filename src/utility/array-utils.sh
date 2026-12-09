@@ -124,20 +124,20 @@ function arrFilter() {
 
 	local -rn arrFilter_arrIn=$1
 	local -rn arrFilter_arrOut=$2
-	local -r predicate=$3
+	local -r arrFilter_predicate=$3
 	shift 3 || traceAndDie "could not shift by 3"
 
 	exitIfArgIsNotArray arrFilter_arrIn 1
 	exitIfArgIsNotArrayOrIsNonEmpty arrFilter_arrOut 2
-	exitIfArgIsNotFunction "$predicate" 3
+	exitIfArgIsNotFunction "$arrFilter_predicate" 3
 
 	local -ri arrFilter_arrInLength="${#arrFilter_arrIn[@]}"
 
-	local -i i
-	for ((i = 0; i < arrFilter_arrInLength; ++i)); do
-		local entry="${arrFilter_arrIn[$i]}"
-		if "$predicate" "$entry" "$i"; then
-			arrFilter_arrOut+=("$entry")
+	local -i arrFilter_i
+	for ((arrFilter_i = 0; arrFilter_i < arrFilter_arrInLength; ++arrFilter_i)); do
+		local arrFilter_entry="${arrFilter_arrIn[$arrFilter_i]}"
+		if "$arrFilter_predicate" "$arrFilter_entry" "$arrFilter_i"; then
+			arrFilter_arrOut+=("$arrFilter_entry")
 		fi
 	done || return $?
 }
@@ -325,12 +325,12 @@ function arrStringEntryMaxLength() {
 	shift 1 || traceAndDie "could not shift by 1"
 	exitIfArgIsNotArray arrStringEntryMaxLength_arr 1
 
-	local -i i arrStringEntryMaxLength_maxLength=0 arrStringEntryMaxLength_arrLength="${#arrStringEntryMaxLength_arr[@]}"
-	for ((i = 0; i < arrStringEntryMaxLength_arrLength; ++i)); do
-		local entry="${arrStringEntryMaxLength_arr[i]}"
-		local length=${#entry}
-		if ((length > arrStringEntryMaxLength_maxLength)); then
-			arrStringEntryMaxLength_maxLength=$length
+	local -i arrStringEntryMaxLength_i arrStringEntryMaxLength_maxLength=0 arrStringEntryMaxLength_arrLength="${#arrStringEntryMaxLength_arr[@]}"
+	for ((arrStringEntryMaxLength_i = 0; arrStringEntryMaxLength_i < arrStringEntryMaxLength_arrLength; ++arrStringEntryMaxLength_i)); do
+		local arrStringEntryMaxLength_entry="${arrStringEntryMaxLength_arr[arrStringEntryMaxLength_i]}"
+		local arrStringEntryMaxLength_length=${#arrStringEntryMaxLength_entry}
+		if ((arrStringEntryMaxLength_length > arrStringEntryMaxLength_maxLength)); then
+			arrStringEntryMaxLength_maxLength=$arrStringEntryMaxLength_length
 		fi
 	done || return $?
 	echo "$arrStringEntryMaxLength_maxLength"
