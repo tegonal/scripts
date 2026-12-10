@@ -64,7 +64,7 @@ function updateRefInRepoUrls() {
 	exitIfNotAllArgumentsSet params "" "$TEGONAL_SCRIPTS_VERSION"
 	[[ -f "$file" ]] || die "file not found (or not a regular file): %s" "$file"
 
-	logInfo "update ref %s with ref %s in repo urls %s" "$fromRef" "$toRef" "$repoUrl"
+	logInfo "update ref %s with ref %s in repo urls %s in file %s" "$fromRef" "$toRef" "$repoUrl" "$file"
 
 	# gitlab has /-/ after the repos name
 	# FROM_REF must be followed by a path separator, query/fragment start, a closing/quoting char,
