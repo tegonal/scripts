@@ -18,7 +18,7 @@
 
 There are scripts which we use over and over again in different projects.
 As they might be usable for you as well, we are publishing them here.
-Feel free to use it and report bugs if you should find one.
+Feel free to use them and report bugs if you should find one.
 
 ---
 ❗ You are taking a *sneak peek* at the next version. It could be that some features you find on this page are not
