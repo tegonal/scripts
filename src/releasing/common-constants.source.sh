@@ -26,7 +26,7 @@ local -r keyParamDocu='The GPG private key which shall be used to sign the files
 
 local -r findForSigningParamPatternLong='--sign-fn'
 local -r findForSigningParamPattern="$findForSigningParamPatternLong"
-local -r findForSigningParamDocu='Function which is called to determine what files should be signed. It should be based find and allow to pass further arguments (we will i.a. pass -print0)'
+local -r findForSigningParamDocu='Function which is called to determine what files should be signed. It should be based on find and allow to pass further arguments (we will i.a. pass -print0)'
 
 local -r branchParamPatternLong='--branch'
 local -r branchParamPattern="-b|$branchParamPatternLong"

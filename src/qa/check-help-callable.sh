@@ -43,7 +43,7 @@ sourceOnce "$dir_of_tegonal_scripts/utility/checks.sh"
 
 function checkHelpCallable() {
 	if (($# != 1)); then
-		logError "Exactly one argument need to be passed to checkHelpCallable, given \033[0;36m%s\033[0m\nFollowing a description of the parameters:" "$#"
+		logError "Exactly one argument needs to be passed to checkHelpCallable, given \033[0;36m%s\033[0m\nFollowing a description of the parameters:" "$#"
 		echo >&2 '1: scripts        name of array which contains scripts which shall be called'
 		printStackTrace
 		exit 9

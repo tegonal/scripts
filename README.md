@@ -112,6 +112,7 @@ The scripts are ordered by topic:
         - [deploy](#deploy-to-jelastic)
         - [utils](#jelastic-utils)
 - [Quality Assurance](#quality-assurance)
+    - [checkGtPlaceholders](#checkGtPlaceholders)
     - [checkHelpCallable](#checkHelpCallable)
     - [checkParamsAndDefinitionInSync](#checkParamsAndDefinitionInSync)
     - [runShellcheck](#runshellcheck)
@@ -332,6 +333,36 @@ jelastic_exec "environment/control/redeploycontainers" --envName "test" --nodeGr
 # Quality Assurance
 
 The scripts under this topic (in directory `qa`) perform checks or execute qa tools.
+
+## checkGtPlaceholders
+
+If you provide files yourself where consumers typically fetch them via `gt` and make use of
+[placeholders](https://github.com/tegonal/gt#placeholders) then this is a must have.
+The check makes sure for every placeholder there is a corresponding `-start` and `-end` and it also catches some common
+typos.
+
+<qa-check-gt-placeholders>
+<!-- auto-generated, do not modify here but in src/qa/check-gt-placeholders.sh.doc -->
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+shopt -s inherit_errexit || { echo >&2 "ERROR: inherit_errexit requires bash version >=4.4" && exit 1; }
+scriptsDir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)"
+# Assumes tegonal's scripts were fetched with gt - adjust location accordingly
+dir_of_tegonal_scripts="$scriptsDir/../lib/tegonal-scripts/src"
+source "$dir_of_tegonal_scripts/setup_tegonal_scripts.sh" "$dir_of_tegonal_scripts"
+sourceOnce "$dir_of_tegonal_scripts/qa/check-gt-placeholders.sh"
+
+function findScripts() {
+	find "src" -name "*.sh" -not -name "*.doc.sh" "$@"
+}
+
+# uses the function findScripts which determines which files shall be checked for placeholders
+checkGtPlaceholders findScripts
+```
+
+</qa-check-gt-placeholders>
 
 ## checkHelpCallable
 
@@ -656,7 +687,7 @@ Help:
 Parameters:
 -v                            The version to release in the format vX.Y.Z(-RC...)
 -k|--key                      The GPG private key which shall be used to sign the files
---sign-fn                     Function which is called to determine what files should be signed. It should be based find and allow to pass further arguments (we will i.a. pass -print0)
+--sign-fn                     Function which is called to determine what files should be signed. It should be based on find and allow to pass further arguments (we will i.a. pass -print0)
 -b|--branch                   (optional) The expected branch which is currently checked out -- default: main
 -nv|--next-version            (optional) the version to use for prepare-next-dev-cycle -- default: is next minor based on version
 --prepare-only                (optional) defines whether the release shall only be prepared (i.e. no push, no tag, no prepare-next-dev-cycle) -- default: false
