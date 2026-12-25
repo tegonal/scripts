@@ -6,7 +6,7 @@
 #  \__/\__/\_, /\___/_//_/\_,_/_/         It is licensed under Apache License 2.0
 #         /___/                           Please report bugs and contribute back your improvements
 #
-#                                         Version: v6.1.0-SNAPSHOT
+#                                         Version: v6.1.0
 #######  Description  #############
 #
 #  Searches for <repo-url>/slug/<from-ref> and replaces it with <repo-url>/slug/<to-ref>
@@ -39,7 +39,7 @@
 set -euo pipefail
 shopt -s inherit_errexit || { echo >&2 "ERROR: inherit_errexit requires bash version >=4.4" && exit 1; }
 unset CDPATH
-export TEGONAL_SCRIPTS_VERSION='v6.1.0-SNAPSHOT'
+export TEGONAL_SCRIPTS_VERSION='v6.1.0'
 
 if ! [[ -v dir_of_tegonal_scripts ]]; then
 	dir_of_tegonal_scripts="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" >/dev/null && pwd 2>/dev/null)/.."
