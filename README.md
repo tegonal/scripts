@@ -629,6 +629,7 @@ The scripts under this topic (in directory `releasing`) perform some steps of yo
 We recommend you pull the `src/releasing` and track it:
 
 ```bash
+export TEGONAL_SCRIPTS_VERSION="v6.0.0" 
 gt pull -r tegonal-scripts -t "$TEGONAL_SCRIPTS_VERSION" -p src/releasing/ --track-dir true
 ```
 
